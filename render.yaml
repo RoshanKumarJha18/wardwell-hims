@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: wardwell-hims
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run seed && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: DEMO_PASSWORD
+        generateValue: true
+      - key: DEMO_ACCESS
+        value: "true"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
